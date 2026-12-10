@@ -1,62 +1,111 @@
-# Xiaomi 17 Pudding Camera port for AOSP
+# MIUI Camera Port for Stone | Leica Edition
 
-Unofficial MIUI/Leica Camera port, adapted for the Sunstone camera stack on a unified Gemstone AOSP ROM.
+A port of Xiaomi's MIUI Camera for **Stone**, bringing the native MIUI photography experience to AOSP-based custom ROMs, featuring Leica color profiles, advanced camera modes, and Electronic Image Stabilization (EIS).
 
-**[Download the flashable all-in-one ZIP](https://github.com/IamCharvik/MIUI_LEICA_XIAOMI_17_CAMERA_PORT/releases/download/v0.1.9-combined-test/PuddingCamera-Sunstone-v0.1.9-ALL-IN-ONE-TEST.zip)** · [Release notes](https://github.com/IamCharvik/MIUI_LEICA_XIAOMI_17_CAMERA_PORT/releases/tag/v0.1.9-combined-test)
+**Ported and maintained by:** [Elija (@elija016)](https://t.me/elija016)
 
-Current package: **v0.1.9-combined-test**, containing **APK23a**. The ZIP is a GitHub Release asset, not part of the Git checkout. Download the named module ZIP; GitHub's automatically generated **Source code** archives are not flashable modules.
+## ✅ Working Features
 
-## Compatibility
+- Rear Photo
+- Front Photo
+- Ultrawide
+- Macro
+- Rear Portrait
+- Front Portrait
+- Rear Video
+- Front Video
+- Slow Motion
+- Documents
+- Pro Video
+- Short Film / Vlog Pro (Nostalgia Template)
+- Electronic Image Stabilization (EIS)
+- Leica Authentic
+- Leica Vibrant
 
-- Tested hardware: Sunstone running a unified Gemstone AOSP ROM.
-- Installer requires Android 17 / SDK 37, ARM64 with the ARM32 runtime, and the checked vendor camera/native-library versions.
-- Physical Moonstone and other devices have not been tested. A shared device tree or an exposed mode alone does not establish compatibility.
-- KernelSU or Magisk is required. The installer checks the native stack and aborts if it differs; retain these checks.
+## Requirements
 
-This is a **test release**. APK23a and the same native dependencies worked together on the test phone, but a fresh install of this merged v0.1.9 ZIP has not yet been device-tested. It passed 39 host installer scenarios and 8 permission-service scenarios.
+- Supported device: Stone
+- AOSP-based custom ROM
+- Magisk, KernelSU / KernelSU Next, or a compatible custom recovery
+- Compatible mounting metamodule for KernelSU versions that require one
 
-## Install
+**Note:** Root access is not mandatory. Users without root can install the recovery-flashable version.
 
-1. Download `PuddingCamera-Sunstone-v0.1.9-ALL-IN-ONE-TEST.zip` from the release.
-2. Verify its SHA-256 against `SHA256SUMS` below or the release checksum asset.
-3. Disable unrelated/older Camera replacement modules and reboot before installing if they conflict. The installer detects the checked previous Camera modules.
-4. Install the module ZIP through KernelSU or Magisk while Android is running, then reboot.
-5. Open Camera and grant Camera, microphone and the media permissions it requests.
+## Installation
 
-This package includes the Camera APK, Portrait model/native-access support, EIS compatibility and all four front-video mirror libraries. Separate model/EIS/native-access/mirror add-ons are not needed: recognized previous add-ons are disabled only after all combined preflight checks succeed. App data is preserved by the module.
+### Magisk
 
-If installation aborts, preserve the root-manager installation log. Additional native/ABI diagnostics are written to `Download/PuddingCamera-diagnostics` when preflight reaches that stage. To uninstall, disable/remove the module through your root manager and reboot.
+1. Download the MIUI Camera module ZIP from the Releases section.
+2. Open Magisk Manager.
+3. Navigate to the **Modules** section.
+4. Tap **Install from storage**.
+5. Select the downloaded module ZIP.
+6. Reboot your device.
+7. Open MIUI Camera and grant the required permissions.
 
-## Included fixes and features
+### KernelSU / KernelSU Next
 
-- Main Photo at 12 MP, physical 0.6× ultrawide and macro camera support.
-- Rear native Portrait blur, aperture control, natural colours and orientation; front Portrait with model/DSP support.
-- Front Photo/Portrait mirroring and saved front Video matching its preview when Mirror front camera is enabled.
-- 1080p/30 Video and EIS compatibility, Pro Video controls and previously verified Nostalgia Short-film export.
-- Silent 4× slow motion from 720p/120 capture with playback and save fixes.
-- Documents crop/enhance, prompt thumbnails and Video-to-Documents session repair.
-- Saved-photo Leica Authentic and software Vibrant adaptation, original Leica watermark options.
-- 35 bundled Photo filters and six local Short-film resource sets.
-- Beauty panel/save crash fixes, watermark colour-format repair and front Photo saving fixes.
-- Internet permission removed, update paths disabled and 35 optional/undefined/sensitive permission requests removed. Four privileged grants remain for capture/media/wake/background launch.
+1. Download a compatible mounting metamodule, such as [Meta OverlayFS](https://github.com/KernelSU-Modules-Repo/meta-overlayfs/releases).
+2. Open KernelSU Manager.
+3. Install the metamodule from the Modules section.
+4. Reboot your device.
+5. Download and install the MIUI Camera module ZIP.
+6. Reboot your device again.
+7. Open MIUI Camera and grant the required permissions.
 
-## Verification limits
+> **Note:** If a compatible mounting metamodule is already installed, skip steps 1–4.
 
-- Actual upright front HEVC mirror and rear recording/audio passed on APK23a; native AVC/HEVC mirror controls passed. Actual app AVC, Mirror OFF and landscape recording were not freshly tested.
-- Earlier modes retain their previous test evidence; all were not repeated on APK23a. EIS quality has not been quantitatively remeasured.
-- Actual Beauty smoothing strength remains unverified. Nostalgia export was tested; the other five Short-film exports were not.
-- Vibrant uses a Xiaomi Leica Vivid software adaptation for saved rear SDR photos; exact Pudding ISP processing and live-preview matching are not claimed.
+### Custom Recovery (Rootless Installation)
 
-## Integrity
+If you prefer to keep your device unrooted, you can install MIUI Camera directly through a compatible AOSP or custom recovery.
 
-File: `PuddingCamera-Sunstone-v0.1.9-ALL-IN-ONE-TEST.zip`  
-Size: **207,811,547 bytes**  
-SHA-256:
+1. Download **`MIUI_LEICA_CAM_STONE_RECOVERY.zip`** from the Releases section.
+2. Reboot your device into recovery mode.
+3. Flash the downloaded ZIP using your recovery's installation or ADB sideload option.
+4. Once the installation is complete, reboot into the system.
+5. Open MIUI Camera and grant the required permissions.
 
-```text
-36a08dc45a65a1ad6f61f9dab65ca0dd54164cbc87bdb835e2808df8d255ff81
-```
+> **Note:** This installation method does not require Magisk, KernelSU, or any mounting metamodule. You may need to reflash the ZIP after updating or reinstalling your ROM.
 
-The APK uses a test signing key. Its SHA-256 is `d523aed94835a1751743ed96676f5322ff4ef7328c345487ef659ebabe0ad00f`. ZIP payload hashes, APK signature/alignment and archive integrity were checked before release preparation.
+## Uninstallation
 
-Xiaomi/Leica names and original Camera resources belong to their respective owners. This is an unofficial community port, not an official Xiaomi or Leica release.
+### Magisk / KernelSU
+
+1. Open Magisk or KernelSU Manager.
+2. Remove the MIUI Camera module from the Modules section.
+3. Reboot your device.
+
+### Custom Recovery
+
+Recovery-based installations cannot be removed through a root manager. Depending on your ROM and the installation method, restoring a clean ROM backup or reinstalling the ROM may be required.
+
+## Bug Reporting
+
+When reporting an issue, please include:
+
+- ROM name and Android version
+- Installation method
+- Root solution and version (if applicable)
+- Description of the issue
+- Relevant logcat
+
+Report issues through GitHub Issues or Telegram.
+
+## Credits
+
+- **Xiaomi** — Original MIUI Camera application.
+- **Leica** — Leica imaging profiles.
+- **Elija** — Camera porting, fixes, and maintenance.
+
+## Disclaimer
+
+This is an unofficial MIUI Camera port and is not affiliated with Xiaomi or Leica. Compatibility may vary depending on your ROM and Android version.
+
+Install at your own risk.
+
+## Contact
+
+**Developer:** Elija  
+**Telegram:** [@elija016](https://t.me/elija016)
+
+If you appreciate my work, consider giving this repository a ⭐.
